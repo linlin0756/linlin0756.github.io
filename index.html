@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品展示页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+            .toggle-switch {
+                width: 60px;
+                height: 30px;
+                background-color: #e5e7eb;
+                border-radius: 15px;
+                position: relative;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+            .dark .toggle-switch {
+                background-color: #374151;
+            }
+            .toggle-dot {
+                width: 26px;
+                height: 26px;
+                background-color: white;
+                border-radius: 50%;
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                transition: transform 0.3s;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            }
+            .toggle-switch.active .toggle-dot {
+                transform: translateX(30px);
+            }
+            .accordion-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease;
+            }
+            .accordion-content.open {
+                max-height: 1000px;
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md nav-shadow z-50 transition-colors duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-primary dark:text-blue-400">我的作品集</a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="hover:text-primary dark:hover:text-blue-400 transition-colors">首页</a>
+                <a href="#about" class="hover:text-primary dark:hover:text-blue-400 transition-colors">关于我</a>
+                <a href="#skills" class="hover:text-primary dark:hover:text-blue-400 transition-colors">技能</a>
+                <a href="#projects" class="hover:text-primary dark:hover:text-blue-400 transition-colors">项目</a>
+                <a href="#contact" class="hover:text-primary dark:hover:text-blue-400 transition-colors">联系</a>
+                
+                <!-- 深色/浅色模式切换 -->
+                <div id="theme-toggle" class="toggle-switch" onclick="toggleTheme()">
+                    <div class="toggle-dot"></div>
+                </div>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 dark:text-gray-100" onclick="toggleMobileMenu()">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 px-4 py-2 shadow-lg">
+            <a href="#home" class="block py-2 hover:text-primary dark:hover:text-blue-400">首页</a>
+            <a href="#about" class="block py-2 hover:text-primary dark:hover:text-blue-400">关于我</a>
+            <a href="#skills" class="block py-2 hover:text-primary dark:hover:text-blue-400">技能</a>
+            <a href="#projects" class="block py-2 hover:text-primary dark:hover:text-blue-400">项目</a>
+            <a href="#contact" class="block py-2 hover:text-primary dark:hover:text-blue-400">联系</a>
+            <div class="py-2 flex items-center">
+                <span class="mr-2">深色模式</span>
+                <div id="theme-toggle-mobile" class="toggle-switch" onclick="toggleTheme()">
+                    <div class="toggle-dot"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="pt-16">
+        <!-- 首页部分 -->
+        <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-indigo-950 py-20">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">你好，我是<span class="text-primary dark:text-blue-400">开发者</span></h1>
+                    <p class="text-xl mb-6 text-gray-600 dark:text-gray-300">前端爱好者 | 持续学习中</p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">联系我</a>
+                        <a href="#projects" class="border border-primary text-primary hover:bg-primary/10 dark:hover:bg-primary/20 px-6 py-3 rounded-lg transition-colors">查看作品</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center fade-in">
+                    <!-- 这里可以替换为AI生成的头像 -->
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-xl">
+                        <img src="https://picsum.photos/seed/developer/400/400" alt="AI头像" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我部分 -->
+        <section id="about" class="py-20 bg-white dark:bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">关于我</h2>
+                <div class="max-w-3xl mx-auto">
+                    <p class="text-lg mb-6">我是一名前端开发爱好者，正在学习HTML、CSS和JavaScript。我对创建美观且功能强大的网页有浓厚的兴趣。</p>
+                    
+                    <!-- 折叠内容1 -->
+                    <div class="mb-4 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full px-6 py-4 text-left font-medium flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors" onclick="toggleAccordion(this)">
+                            <span>我的背景</span>
+                            <i class="fa fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50 dark:bg-gray-700/30 px-6">
+                            <div class="py-4">
+                                <p>我之前从事的是与互联网无关的行业，但对编程一直有浓厚的兴趣。为了追求自己的兴趣，我开始系统学习前端开发，从零开始构建我的编程技能。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 折叠内容2 -->
+                    <div class="mb-4 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full px-6 py-4 text-left font-medium flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors" onclick="toggleAccordion(this)">
+                            <span>我的学习经历</span>
+                            <i class="fa fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50 dark:bg-gray-700/30 px-6">
+                            <div class="py-4">
+                                <p>我通过在线课程、教程和项目实践学习了HTML、CSS和JavaScript。我喜欢通过构建实际项目来巩固所学知识，这个作品集网站就是我的项目之一。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能部分 -->
+        <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">我的技能</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 技能卡片1 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md card-hover">
+                        <div class="text-primary dark:text-blue-400 text-3xl mb-4">
+                            <i class="fa fa-html5"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">HTML</h3>
+                        <p class="text-gray-600 dark:text-gray-300">熟练使用HTML构建语义化网页结构，理解标签的正确使用方法。</p>
+                    </div>
+                    
+                    <!-- 技能卡片2 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md card-hover">
+                        <div class="text-primary dark:text-blue-400 text-3xl mb-4">
+                            <i class="fa fa-css3"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">CSS</h3>
+                        <p class="text-gray-600 dark:text-gray-300">掌握CSS基础和进阶知识，包括Flexbox、Grid和Tailwind CSS框架。</p>
+                    </div>
+                    
+                    <!-- 技能卡片3 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md card-hover">
+                        <div class="text-primary dark:text-blue-400 text-3xl mb-4">
+                            <i class="fa fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">JavaScript</h3>
+                        <p class="text-gray-600 dark:text-gray-300">学习JavaScript基础知识，能够编写简单的交互逻辑和DOM操作。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目部分 -->
+        <section id="projects" class="py-20 bg-white dark:bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">我的项目</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 项目卡片1 -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden shadow-md card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/seed/project1/600/400" alt="项目1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">个人作品集网站</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">这是你正在浏览的网站，使用HTML、CSS和JavaScript构建，支持深色/浅色模式切换。</p>
+                            <button class="bg-primary/10 dark:bg-blue-900/30 text-primary dark:text-blue-400 px-4 py-2 rounded hover:bg-primary/20 dark:hover:bg-blue-900/50 transition-colors" onclick="showProjectInfo('个人作品集网站', '这是一个响应式个人作品集网站，包含导航栏、深色模式、折叠面板等多种交互效果。')">查看详情</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 项目卡片2 -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden shadow-md card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/seed/project2/600/400" alt="项目2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">待办事项应用</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">一个简单的待办事项列表应用，使用JavaScript实现添加、删除和标记完成功能。</p>
+                            <button class="bg-primary/10 dark:bg-blue-900/30 text-primary dark:text-blue-400 px-4 py-2 rounded hover:bg-primary/20 dark:hover:bg-blue-900/50 transition-colors" onclick="showProjectInfo('待办事项应用', '一个功能完整的待办事项应用，支持添加任务、删除任务、标记任务完成和筛选任务。')">查看详情</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 项目卡片3 -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden shadow-md card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/seed/project3/600/400" alt="项目3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">响应式产品展示页</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">一个产品展示单页网站，使用Flexbox和Grid实现响应式布局，适配各种设备。</p>
+                            <button class="bg-primary/10 dark:bg-blue-900/30 text-primary dark:text-blue-400 px-4 py-2 rounded hover:bg-primary/20 dark:hover:bg-blue-900/50 transition-colors" onclick="showProjectInfo('响应式产品展示页', '一个电商产品展示页面，采用响应式设计，在手机、平板和电脑上都有良好的显示效果。')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系部分 -->
+        <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">联系我</h2>
+                <div class="max-w-xl mx-auto bg-white dark:bg-gray-800 rounded-lg p-8 shadow-md">
+                    <form id="contact-form" onsubmit="submitForm(event)">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">留言</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-600 text-white py-3 rounded-lg transition-colors">发送消息</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2023 我的作品集 | 前端训练营作业</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fa fa-linkedin text-xl"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fa fa-twitter text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary hover:bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300" onclick="scrollToTop()">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 项目详情弹窗 -->
+    <div id="project-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 opacity-0 invisible transition-all duration-300">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md mx-4 shadow-xl transform scale-95 transition-transform duration-300">
+            <h3 id="modal-title" class="text-xl font-semibold mb-4"></h3>
+            <p id="modal-content" class="text-gray-600 dark:text-gray-300 mb-6"></p>
+            <button class="w-full bg-primary hover:bg-blue-600 text-white py-2 rounded-lg transition-colors" onclick="closeModal()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 深色/浅色模式切换
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const toggle = document.getElementById('theme-toggle');
+            const toggleMobile = document.getElementById('theme-toggle-mobile');
+            
+            if (document.documentElement.classList.contains('dark')) {
+                toggle.classList.add('active');
+                if (toggleMobile) toggleMobile.classList.add('active');
+                localStorage.theme = 'dark';
+            } else {
+                toggle.classList.remove('active');
+                if (toggleMobile) toggleMobile.classList.remove('active');
+                localStorage.theme = 'light';
+            }
+        }
+
+        // 检查用户偏好的主题
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            document.getElementById('theme-toggle').classList.add('active');
+        } else {
+            document.documentElement.classList.remove('dark');
+            document.getElementById('theme-toggle').classList.remove('active');
+        }
+
+        // 移动端菜单切换
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // 折叠面板切换
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('open');
+            icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+        }
+
+        // 显示项目详情弹窗
+        function showProjectInfo(title, content) {
+            const modal = document.getElementById('project-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalTitle.textContent = title;
+            modalContent.textContent = content;
+            
+            modal.classList.remove('opacity-0', 'invisible');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('opacity-0', 'invisible');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+        // 表单提交处理
+        function submitForm(event) {
+            event.preventDefault();
+            alert('消息已发送！感谢您的留言，我会尽快回复。');
+            document.getElementById('contact-form').reset();
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单
+                document.getElementById('mobile-menu').classList.add('hidden');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 回到顶部按钮
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // 监听滚动事件，显示/隐藏回到顶部按钮
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+            
+            // 导航栏背景变化
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // 点击弹窗外部关闭弹窗
+        document.getElementById('project-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
